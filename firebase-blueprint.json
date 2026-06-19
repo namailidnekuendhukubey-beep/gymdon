@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User account schema representing an athletic client profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "role": { "type": "string", "enum": ["user", "admin"] }
+      },
+      "required": ["uid", "fullName", "email"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Athlete schedule reservation / appointment slot booking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "goal": { "type": "string" },
+        "preselectedClass": { "type": "string" },
+        "preselectedTrainer": { "type": "string" },
+        "preselectedPlan": { "type": "string" },
+        "ticketNumber": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "fullName", "email", "phone"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Stores individual user profile logs"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Stores secure appointment reservations matching current user"
+    }
+  }
+}

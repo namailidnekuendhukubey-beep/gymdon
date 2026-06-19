@@ -1,0 +1,6 @@
+{
+  "name": "Gymdons",
+  "description": "A premium, high-performance sports and fitness club landing page designed to dominate your limits.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
